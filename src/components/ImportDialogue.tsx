@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Item } from "../types/item";
 
 type ImportDialogueProps = {
-  importState: (state: Item[]) => void;
+  importState: (serialized: string) => void;
   cancelImport: () => void;
 };
 
@@ -12,7 +11,7 @@ export function ImportDialogue(props: ImportDialogueProps) {
   const updateState = () => {
     if (stateStr !== "") {
       // TODO: handle deserialisation errors
-      props.importState(JSON.parse(stateStr));
+      props.importState(stateStr);
     }
   };
 

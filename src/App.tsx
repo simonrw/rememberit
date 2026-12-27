@@ -94,7 +94,8 @@ function App() {
     toast("Item updated");
   };
 
-  const importState = (state: Item[]) => {
+  const importState = (serialized: string) => {
+    const state = deserialise(serialized);
     setItems(state);
     persistState(state);
     setImporting(false);
