@@ -153,7 +153,15 @@ function App() {
           <CirclePlus />
         </Button>
       </form>
-      <EntryList items={items} deleteFn={deleteItem} updateFn={updateItem} />
+      <EntryList
+        items={items}
+        addEntry={(content) => {
+          addItem(content);
+          toast("Item added");
+        }}
+        deleteFn={deleteItem}
+        updateFn={updateItem}
+      />
     </>
   );
 }
