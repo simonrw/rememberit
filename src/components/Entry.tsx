@@ -2,7 +2,6 @@ import { useState } from "react";
 import { EditingEntry } from "./EditingEntry";
 import { Item } from "../types/item";
 import { ReadOnlyEntry } from "./ReadOnlyEntry";
-import { TableRow } from "./ui/table";
 import { Moment } from "moment";
 
 export interface EntryProps {
@@ -17,10 +16,6 @@ export function Entry(props: EntryProps) {
   const [newContent, setNewContent] = useState(props.item.content);
   const [newDate, setNewDate] = useState(props.item.created);
 
-  const toggleEditing = () => {
-    setEditing(!editing);
-  };
-
   const cancelEditing = () => {
     setNewContent(props.item.content);
     setNewDate(props.item.created);
@@ -32,7 +27,7 @@ export function Entry(props: EntryProps) {
     setEditing(false);
   };
 
-  const widget = editing ? (
+  return editing ? (
     <EditingEntry
       item={props.item}
       newContent={newContent}
@@ -41,15 +36,13 @@ export function Entry(props: EntryProps) {
       setNewDate={setNewDate}
       cancelEditing={cancelEditing}
       finishEditing={finishEditing}
+      deleteFn={props.deleteFn}
     />
   ) : (
     <ReadOnlyEntry
       item={props.item}
       addEntry={props.addEntry}
-      deleteFn={props.deleteFn}
-      toggleEditing={toggleEditing}
+      startEditing={() => setEditing(true)}
     />
   );
-
-  return <TableRow>{widget}</TableRow>;
 }

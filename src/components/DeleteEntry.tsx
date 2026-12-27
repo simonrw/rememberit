@@ -1,4 +1,3 @@
-import { Delete } from "lucide-react";
 import { Button } from "./ui/button";
 import { Item } from "@/types/item";
 import {
@@ -22,8 +21,11 @@ export const DeleteEntry = (props: DeleteEntryProps) => {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button className="text-red-400" variant="ghost">
-          <Delete />
+        <Button
+          className="text-base text-red-600 dark:text-red-400 md:text-sm"
+          variant="ghost"
+        >
+          Delete
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>

@@ -1,5 +1,3 @@
-import { Trash2 } from "lucide-react";
-import { Button } from "./ui/button";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,40 +7,25 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "./ui/alert-dialog";
-import { Item } from "@/types/item";
-import { toast } from "sonner";
 
 type ResetItemsProps = {
-  items: Item[];
+  open: boolean;
+  setOpen: (open: boolean) => void;
   resetItems: () => void;
 };
 
 export const ResetItems = (props: ResetItemsProps) => {
-  const clickHandler = () => {
-    if (props.items.length > 0) {
-      props.resetItems();
-    } else {
-      toast.warning("No items found to delete");
-    }
-  };
-
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">
-          <Trash2 />
-        </Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={props.open} onOpenChange={props.setOpen}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-2xl md:text-lg">
-            Reset items?
+            Delete all entries?
           </AlertDialogTitle>
           <AlertDialogDescription className="md:text-md text-lg">
             This action cannot be undone. This will permanently delete all of
-            your items.
+            your entries.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -51,9 +34,9 @@ export const ResetItems = (props: ResetItemsProps) => {
           </AlertDialogCancel>
           <AlertDialogAction
             className="md:text-md text-lg"
-            onClick={clickHandler}
+            onClick={props.resetItems}
           >
-            Reset
+            Delete all
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

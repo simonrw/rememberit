@@ -1,9 +1,8 @@
 import { Item } from "../types/item";
+import { DeleteEntry } from "./DeleteEntry";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { TableCell } from "./ui/table";
 import moment, { Moment } from "moment";
-import { CircleCheck, CircleX } from "lucide-react";
 import { momentToDatePicker } from "@/lib/utils";
 
 type EditingEntryProps = {
@@ -14,39 +13,44 @@ type EditingEntryProps = {
   setNewDate: (newDate: Moment) => void;
   cancelEditing: () => void;
   finishEditing: () => void;
+  deleteFn: (id: string) => void;
 };
 
 export function EditingEntry(props: EditingEntryProps) {
-  const dateForInput = momentToDatePicker(props.newDate);
   return (
-    <TableCell>
-      <div
-        key={props.item.id}
-        className="flex flex-col gap-2 space-y-2 rounded-lg border border-sky-300 px-2 py-4"
-      >
-        <p className="text-lg md:text-sm">Edit item</p>
-        <Input
-          value={dateForInput}
-          onChange={(e) => props.setNewDate(moment(e.currentTarget.value))}
-          aria-label="Date and time"
-          type="datetime-local"
-        />
-        <Input
-          type="text"
-          value={props.newContent}
-          onChange={(e) => {
-            props.setNewContent(e.target.value);
-          }}
-        ></Input>
-        <div className="flex justify-between">
-          <Button variant="outline" onClick={props.cancelEditing}>
-            <CircleX />
-          </Button>
-          <Button onClick={props.finishEditing}>
-            <CircleCheck />
-          </Button>
-        </div>
+    <form
+      className="flex flex-col gap-3 border-l-2 border-sky-400 p-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        props.finishEditing();
+      }}
+    >
+      <Input
+        type="text"
+        aria-label="Description"
+        value={props.newContent}
+        onChange={(e) => props.setNewContent(e.target.value)}
+      />
+      <Input
+        // iOS gives date inputs an intrinsic width that overflows the row
+        className="min-w-0 appearance-none"
+        type="datetime-local"
+        aria-label="Date and time"
+        value={momentToDatePicker(props.newDate)}
+        onChange={(e) => props.setNewDate(moment(e.currentTarget.value))}
+      />
+      <div className="flex gap-2">
+        <DeleteEntry item={props.item} deleteFn={props.deleteFn} />
+        <Button
+          type="button"
+          variant="outline"
+          className="ml-auto text-base md:text-sm"
+          onClick={props.cancelEditing}
+        >
+          Cancel
+        </Button>
+        <Button className="text-base md:text-sm">Save</Button>
       </div>
-    </TableCell>
+    </form>
   );
 }

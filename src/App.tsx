@@ -9,8 +9,8 @@ import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import moment, { Moment } from "moment";
 import { toast } from "sonner";
-import { CirclePlus, Download, Upload } from "lucide-react";
-import { ResetItems } from "./components/ResetItems";
+import { CirclePlus } from "lucide-react";
+import { AppMenu } from "./components/AppMenu";
 
 const STORAGE_ITEM_KEY = "entries";
 
@@ -57,12 +57,17 @@ function App() {
       return;
     }
 
-    const newItem: Item = { content: content.trim(), id: uuidv4(), created: newDate() };
+    const newItem: Item = {
+      content: content.trim(),
+      id: uuidv4(),
+      created: newDate(),
+    };
     setItems((oldItems) => {
       const newItems = [...oldItems, newItem];
       persistState(newItems);
       return newItems;
     });
+    toast("Item added");
   };
 
   const deleteItem = (id: string): void => {
@@ -89,7 +94,8 @@ function App() {
     toast("Item updated");
   };
 
-  const importState = (state: Item[]) => {
+  const importState = (serialized: string) => {
+    const state = deserialise(serialized);
     setItems(state);
     persistState(state);
     setImporting(false);
@@ -115,54 +121,53 @@ function App() {
   }
 
   return (
-    <>
-      <div className="flex justify-start gap-2">
-        {/* Reset entries */}
-        <ResetItems items={items} resetItems={resetItems} />
-        {/* export state */}
-        <Button variant="outline" onClick={exportState}>
-          <Download />
-        </Button>
-        {/* import state */}
-        <Button variant="outline" onClick={() => setImporting(true)}>
-          <Upload />
-        </Button>
+    <div className="flex h-dvh flex-col pt-[env(safe-area-inset-top)] text-lg md:text-base">
+      <header className="flex items-center justify-between py-2 pl-4 pr-2">
+        <h1 className="text-3xl font-bold tracking-tight md:text-2xl">
+          RememberIt
+        </h1>
+        <AppMenu
+          exportItems={exportState}
+          importItems={() => setImporting(true)}
+          resetItems={resetItems}
+        />
+      </header>
+
+      <div className="flex flex-col gap-3 px-4 pb-3 pt-1">
+        <QuickAdds entries={items} addEntry={addItem} />
+
+        <form
+          className="flex items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            addItem(newText);
+            setNewText("");
+          }}
+        >
+          <Input
+            className="h-11 md:h-10"
+            placeholder="What to remember?"
+            type="text"
+            id="entry-input"
+            value={newText}
+            autoFocus={true}
+            onChange={(e) => {
+              setNewText(e.target.value);
+            }}
+          ></Input>
+          <Button className="h-11 md:h-10" aria-label="Add">
+            <CirclePlus />
+          </Button>
+        </form>
       </div>
 
-      <QuickAdds entries={items} addEntry={addItem} />
-
-      <form
-        className="flex items-center gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          addItem(newText);
-          setNewText("");
-        }}
-      >
-        <Input
-          placeholder="What would you like to remember?"
-          type="text"
-          id="entry-input"
-          value={newText}
-          autoFocus={true}
-          onChange={(e) => {
-            setNewText(e.target.value);
-          }}
-        ></Input>
-        <Button>
-          <CirclePlus />
-        </Button>
-      </form>
       <EntryList
         items={items}
-        addEntry={(content) => {
-          addItem(content);
-          toast("Item added");
-        }}
+        addEntry={addItem}
         deleteFn={deleteItem}
         updateFn={updateItem}
       />
-    </>
+    </div>
   );
 }
 
