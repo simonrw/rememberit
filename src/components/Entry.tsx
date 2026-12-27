@@ -7,6 +7,7 @@ import { Moment } from "moment";
 
 export interface EntryProps {
   item: Item;
+  addEntry: (content: string) => void;
   deleteFn: (id: string) => void;
   updateFn: (id: string, content: string, created: Moment) => void;
 }
@@ -44,6 +45,7 @@ export function Entry(props: EntryProps) {
   ) : (
     <ReadOnlyEntry
       item={props.item}
+      addEntry={props.addEntry}
       deleteFn={props.deleteFn}
       toggleEditing={toggleEditing}
     />

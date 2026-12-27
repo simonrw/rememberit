@@ -6,6 +6,7 @@ import { Table, TableBody } from "./ui/table";
 
 export interface EntryListProps {
   items: Item[];
+  addEntry: (content: string) => void;
   deleteFn: (id: string) => void;
   updateFn: (id: string, content: string, created: Moment) => void;
 }
@@ -23,6 +24,7 @@ export function EntryList(props: EntryListProps) {
               <Entry
                 key={item.id}
                 item={item}
+                addEntry={props.addEntry}
                 deleteFn={props.deleteFn}
                 updateFn={props.updateFn}
               />
