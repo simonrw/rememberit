@@ -17,7 +17,7 @@ export function ImportDialogue(props: ImportDialogueProps) {
   };
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-dvh flex-col pt-[env(safe-area-inset-top)]">
       <main className="flex w-screen flex-1 flex-col gap-4 overflow-y-auto p-4 text-lg md:text-base">
         <h2>Import state</h2>
         <input

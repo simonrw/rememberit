@@ -31,20 +31,19 @@ export default function QuickAdds(props: QuickAddsProps) {
     }
   });
 
-  const quickAddComponents = quickAddItems.slice(0, 5).map(([name, count]) => {
+  const quickAddComponents = quickAddItems.slice(0, 5).map(([name]) => {
     return (
-      <QuickAdd
-        key={`add-${name}`}
-        content={name}
-        count={count}
-        addEntry={props.addEntry}
-      />
+      <QuickAdd key={`add-${name}`} content={name} addEntry={props.addEntry} />
     );
   });
 
   if (quickAddItems.length === 0) {
     return <></>;
   } else {
-    return <div className="flex flex-row gap-2">{quickAddComponents}</div>;
+    return (
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+        {quickAddComponents}
+      </div>
+    );
   }
 }

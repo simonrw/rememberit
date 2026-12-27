@@ -1,22 +1,18 @@
-import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
 
 export type QuickAddProps = {
   content: string;
-  count: number;
   addEntry: (content: string) => void;
 };
 
 export default function QuickAdd(props: QuickAddProps) {
-  if (props.addEntry === undefined) {
-    console.error("No addEntry defined");
-  }
   return (
-    <Badge
+    <Button
       variant="secondary"
-      className="cursor-pointer"
+      className="shrink-0 rounded-full text-base md:h-7 md:px-3 md:text-xs"
       onClick={() => props.addEntry(props.content)}
     >
       {props.content}
-    </Badge>
+    </Button>
   );
 }
