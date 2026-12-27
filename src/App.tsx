@@ -133,8 +133,7 @@ function App() {
         />
       </header>
 
-      {/* Docked at the bottom on phones to be within thumb reach */}
-      <div className="order-last flex flex-col gap-3 border-t px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:order-none md:border-t-0">
+      <div className="flex flex-col gap-3 px-4 pb-3 pt-1">
         <QuickAdds entries={items} addEntry={addItem} />
 
         <form

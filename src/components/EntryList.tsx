@@ -12,7 +12,7 @@ export interface EntryListProps {
 
 export function EntryList(props: EntryListProps) {
   return (
-    <main className="min-h-0 flex-1 overflow-y-auto">
+    <main className="min-h-0 flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom)]">
       {groupByDay(props.items).map(({ day, items }) => (
         <section key={day}>
           <h2 className="sticky top-0 bg-muted px-4 py-2 text-sm font-semibold text-muted-foreground">

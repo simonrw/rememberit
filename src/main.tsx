@@ -17,8 +17,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <Toaster
-        position="top-center"
-        mobileOffset={{ top: "calc(env(safe-area-inset-top) + 1rem)" }}
+        position="bottom-center"
+        mobileOffset={{ bottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
       />
       <RouterProvider router={router} />
     </ThemeProvider>
