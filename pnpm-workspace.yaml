@@ -1,0 +1,9 @@
+# Required by pnpm 9
+packages:
+  - "."
+
+# 7 days in minutes
+minimumReleaseAge: 10080
+
+allowBuilds:
+  esbuild: false
